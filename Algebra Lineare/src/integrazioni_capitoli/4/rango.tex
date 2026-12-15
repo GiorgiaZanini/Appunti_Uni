@@ -1,0 +1,681 @@
+è un numero naturale $\mathbb{R}$ \quad $\rightarrow$ \quad $0 \leq \text{r}(A) \leq \min(n,m)$
+
+\hspace{4.33cm} \grigio{$\downarrow$}
+
+\hspace{2cm} \grigio{sse la matrice è nulla \\ 
+\hspace*{2.1cm} (composta da tutta zeri)}
+
+\bigskip
+\noindent \textit{\textbf{elemento speciale} di una matrice} $\rightarrow$ elemento $a_{ij} \neq 0$, sotto al quale quale ci sono tutti $0$
+
+\noindent \grigio{(si può calcolare o per righe ($\downarrow$) o per colonne ($\rightarrow$))}
+
+\noindent \grigio{per ogni riga con almeno un elemento speciale $\rightarrow$ +1 punto di rango}
+
+\newpage
+\textit{\textbf{calcolo del rango}}
+
+\begin{itemize}[leftmargin=*]
+    \item per ogni riga, verifico se ha già un \textit{elemento speciale} $\rightarrow$ +1 punto di rango\\
+    se non ce l'ha, uso \textit{combinazioni lineari} tra righe \grigio{($R_i \to \beta R_i + \gamma R_j$)}
+    \item se una riga diventa tutta di $0$ $\rightarrow$ non conta \grigio{("svanisce")}
+    \item rango finale $=$ numero di righe con almeno un \textit{elemento speciale} \\
+    \grigio{(il rango della matrice corrisponde alla dimensione delle colonne o delle righe)}
+\end{itemize}
+
+
+\begin{grigiopar}
+    \bigskip
+    \noindent \textit{\textbf{esempio matrice rettangolare per righe:}}
+
+    \bigskip \noindent
+    $A =
+    \begin{pmatrix}
+        1 & \tikzmarknode{a}{-1} & 2 & 0 \\
+        2 & 0 & 1 & \tikzmarknode{b}{1} \\
+        \tikzmarknode{c}{5} & \tikzmarknode{e}{0} & \tikzmarknode{d}{2} & \tikzmarknode{f}{0}
+    \end{pmatrix}$
+    
+    \begin{tikzpicture}[overlay, remember picture]
+        \cerchia{a}{a}
+        \cerchia{b}{b}
+        \cerchia{c}{c}
+        \cerchia{d}{d}
+        \cerchia{a}{e}
+        \cerchia{b}{f}
+    \end{tikzpicture}
+
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item c'è almeno 1 elemento speciale $\rightarrow$ +1 rango
+        \item c'è almeno 1 elemento speciale $\rightarrow$ +1 rango
+        \item c'è almeno un elemento $\neq$ 0 $\rightarrow$ c'è almeno 1 elemento speciale $\rightarrow$ +1 rango \\
+        (sotto la matrice ci sono tanti \textit{"0 fantasma"})
+    \end{enumerate}
+
+    $r(A) = 3$
+
+
+
+    \bigskip \bigskip
+    \noindent \textit{\textbf{esempio matrice rettangolare per righe con combinazioni lineari:}}
+    
+    \bigskip \noindent
+    $A =
+    \begin{pmatrix}
+        1 & 2 & 1 & 1 \\
+        2 & 0 & 1 & -1 \\
+        1 & 1 & -1 & 3
+    \end{pmatrix}
+    \quad \rightarrow \quad
+    R_3 = 2R_3 - R_1 \quad
+    \begin{pmatrix}
+        1 & \tikzmarknode{g}{2} & 1 & 1 \\
+        2 & 0 & 1 & -1 \\
+        1 & \tikzmarknode{h}{0} & -3 & 5
+    \end{pmatrix}
+    \quad \rightarrow \quad
+    R_3 = R_3 + 3R_2 \quad
+    \begin{pmatrix}
+        1 & \tikzmarknode{i}{2} & 1 & 1 \\
+        2 & 0 & \tikzmarknode{k}{1} & -1 \\
+        7 & \tikzmarknode{j}{0} & \tikzmarknode{l}{0} & 2
+    \end{pmatrix}
+    $
+
+    \begin{tikzpicture}[overlay, remember picture]
+        \cerchia{g}{g}
+        \cerchia{g}{h}
+        \cerchia{i}{i}
+        \cerchia{i}{j}
+        \cerchia{k}{k}
+        \cerchia{k}{l}
+    \end{tikzpicture}
+
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item non c'è nessun elemento speciale
+        \begin{itemize}[topsep=0pt, partopsep=0pt]
+            \item rendo speciale il 2 $\rightarrow$ $R_3 = 2R_3 - R_1$
+        \end{itemize}
+
+        \item non c'è nessun elemento speciale
+        \begin{itemize}[topsep=0pt, partopsep=0pt]
+            \item rendo speciale l'1 $\rightarrow$ $R_3 = R_3 + 3R_2$
+        \end{itemize}
+
+        \item c'è almeno 1 elemento speciale
+    \end{enumerate}
+
+    $r(A) = 3$
+
+
+
+    \bigskip \bigskip
+    \noindent \textit{\textbf{esempio matrice rettangolare per righe con riga nulla:}}
+    
+    \bigskip \noindent
+    $A =
+    \begin{pmatrix}
+        1 & -1 & 2 & 0 \\
+        0 & 2 & 1 & -1 \\
+        1 & 1 & 3 & -1
+    \end{pmatrix}
+    \quad \rightarrow \quad
+    R_3 = R_1 - R_3 \quad
+    \begin{pmatrix}
+        \tikzmarknode{m}{1} & -1 & 2 & 0 \\
+        0 & 2 & 1 & -1 \\
+        \tikzmarknode{n}{0} & -2 & -1 & 1
+    \end{pmatrix}
+    \quad \rightarrow \quad
+    R_3 = R_3 + R_2 \quad
+    \begin{pmatrix}
+        \tikzmarknode{o}{1} & -1 & 2 & 0 \\
+        0 & \tikzmarknode{q}{2} & 1 & -1 \\
+        \tikzmarknode{p}{0} & \tikzmarknode{s}{0} & 0 & 0
+    \end{pmatrix}
+    $
+    
+    \begin{tikzpicture}[overlay, remember picture]
+        \cerchia{m}{m}
+        \cerchia{m}{n}
+        \cerchia{o}{o}
+        \cerchia{o}{p}
+        \cerchia{q}{q}
+        \cerchia{q}{s}
+    \end{tikzpicture}
+    
+    \begin{enumerate}[leftmargin=*, noitemsep]
+        \item non c'è nessun elemento speciale
+        \begin{itemize}[topsep=0pt, partopsep=0pt]
+            \item rendo speciale l'1 $\rightarrow$ $R_3 = R_1 - R_3$
+        \end{itemize}
+    
+        \item non c'è nessun elemento speciale
+        \begin{itemize}[topsep=0pt, partopsep=0pt]
+            \item rendo speciale il 2 $\rightarrow$ $R_3 = R_3 + R_2$
+        \end{itemize}
+    
+        \item la riga è diventata nulla $\rightarrow$ non conta
+    \end{enumerate}
+    
+    $r(A) = 2$
+
+    \noindent \textit{nei primi 2 esempi le righe sono indipendenti (nessuna riga è nulla / proporzionale /combinazione lineare di altre righe)}, mentre in questo esempio $R_3$ è combinazione lineare di $R_1$ e $R_2$
+
+
+
+    \bigskip \bigskip \newpage
+    \noindent \textit{\textbf{esempio matrice di ordine 3 (matrice quadrata):}}
+
+    \bigskip \noindent
+    $A =
+    \begin{pmatrix}
+        1 & 2 & -1 \\
+        2 & 1 & -1 \\
+        -1 & 1 & 2
+    \end{pmatrix}$
+
+    \bigskip
+    \noindent per le matrici quadrate è possibile calcolare il rango $r(A)$ calcolando il determinante $|A|$ 
+    \begin{itemize}[topsep=0pt, partopsep=0pt, noitemsep]
+        \item se $|A| \neq 0$ $\rightarrow$ $r(A) = 3$ 
+        \item se $|A| = 0$ $\rightarrow$ $r(A) = 2 \lor r(A) = 1 $
+    \end{itemize}
+
+    \bigskip \noindent
+    $|A| = 1
+    \begin{vmatrix}
+        1 & -1 \\
+        1 & 2
+    \end{vmatrix}
+    - 2
+    \begin{vmatrix}
+        2 & -1 \\
+        -1 & 2
+    \end{vmatrix}
+    - 1
+    \begin{vmatrix}
+        2 & 1 \\
+        -1 & 1
+    \end{vmatrix}
+    = 3 - 2(5) - (3) = 3 - 10 - 3 = -10 \neq 0$
+
+    \medskip
+    $r(A) = 3$
+
+
+
+    \bigskip \bigskip
+    \noindent \textit{\textbf{esempio matrice di ordine 3 (matrice quadrata) con $|A| = 0$:}}
+    
+    \bigskip \noindent
+    $A =
+    \begin{pmatrix}
+        1 & -1 & 0 \\
+        3 & -2 & 1 \\
+        1 & 1 & 2
+    \end{pmatrix}$
+    
+    \bigskip \noindent
+    $|A| = 1
+    \begin{vmatrix}
+        -2 & 1 \\
+        1 & 2
+    \end{vmatrix}
+    + 1
+    \begin{vmatrix}
+        3 & 1 \\
+        1 & 2
+    \end{vmatrix}
+    = -5 + 5 = 0$
+
+    \bigskip
+    \noindent considero una sottomatrice di ordine immediatamente più piccolo della matrice \\
+    se nella sottomatrice di ordine 2 $|A| = 0$ provo tutte le altre possibili matrici di ordine 2 o meno finché $|A| \neq 0$
+
+    \bigskip \noindent
+    $A =
+    \begin{pmatrix}
+        1 & \tikzmarknode{t}{-1} & 0 \\
+        3 & -2 & \tikzmarknode{u}{1} \\
+        1 & 1 & 2
+    \end{pmatrix}$
+
+    \begin{tikzpicture}[overlay, remember picture]
+        \cerchia{t}{u}
+    \end{tikzpicture}
+
+    \bigskip
+    \noindent $|M_1| = -1 \neq 0$
+
+    \medskip
+    $r(A) = 2$
+\end{grigiopar}
+
+\bigskip
+\subsubsection{Teorema di Kronecker / teorema degli orlati}
+
+    \bigskip
+    Sia $A \in \mathbb{K}^{n \times m}$ \qquad
+    $A =
+    \begin{pmatrix}
+        a_{11} & a_{12} & \cdots & a_{1m} \\
+        a_{21} & a_{22} & \cdots & a_{2m} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{n1} & a_{n2} & \cdots & a_{nm}
+    \end{pmatrix}$
+
+    \medskip
+    \noindent sia $p \leq \min\{n,m\}$ \grigio{$\rightarrow$ minore tra $m$ e $n$, quindi l'indice minore}
+
+    \medskip
+    \noindent Si definisce \hly{\textit{\textbf{minore di ordine $p$}}} il determinante di una matrice avente $p$ righe e $p$ colonne \\
+    ottenuto dalla matrice $A$ selezionando $p$ righe e $p$ colonne \grigio{$\rightarrow$ non devono essere per forza consecutive}
+
+    \bigskip
+    \noindent Il rango di una matrice è uguale a $k$ se $\exists$ almeno 1 minore di ordine $k \neq 0$
+    \grigio{$\rightarrow$ almeno un $\Delta_k \neq 0$ \\
+    \hspace*{11.87cm} e tutti i $\Delta_{k+1} = 0$}
+
+    \newpage
+    \begin{grigiopar}
+        \noindent \textit{\textbf{esempio di minori:}}
+
+        \medskip
+        $A =
+        \begin{pmatrix}
+            2 & 1 & 0 & 1 & 5 \\
+            1 & 0 & 1 & 0 & 0 \\
+            2 & 1 & 0 & 1 & 0 \\
+            0 & 1 & 2 & 0 & -1
+        \end{pmatrix}$
+        \qquad $4 \times 5$
+
+        \medskip
+        \textit{posso selezionare un certo numero di sottomatrici $4 \times 4$}
+
+        \textit{il determinante di ciascuna è definito ``il minore di ordine 4'' $\rightarrow$ il minore $=$ determinante}
+
+        \bigskip
+        \textit{esempi di minori selezionabili:}
+
+        \medskip
+        $\Delta_4 =
+        \begin{vmatrix}
+            2 & 1 & 1 & 5 \\
+            1 & 0 & 0 & 0 \\
+            2 & 1 & 1 & 0 \\
+            0 & 1 & 0 & -1
+        \end{vmatrix}
+        \qquad
+        \Delta_3 =
+        \begin{vmatrix}
+            2 & 1 & 0 \\
+            2 & 1 & 0 \\
+            0 & 1 & 2
+        \end{vmatrix}
+        \qquad
+        \Delta_2 =
+        \begin{vmatrix}
+            2 & 1 \\
+            1 & 0
+        \end{vmatrix}$
+
+        %--------------------------------------------------------------------------------------------------
+
+        \bigskip \bigskip
+        \noindent \textit{\textbf{esempio:}}
+
+        \medskip
+        $A =
+        \begin{pmatrix}
+            2 & 1 & 1 & 0 \\
+            1 & -1 & 1 & 1 \\
+            0 & 0 & 2 & 1
+        \end{pmatrix}$
+        \qquad $3 \times 4$
+
+        \medskip
+        \textit{posso determinare 4 minori di ordine 3 (eliminando una colonna, anche se in mezzo)}
+
+        \bigskip
+        $\Delta_3' =
+        \begin{vmatrix}
+            \tikzmarknode{kr1}{1} & 1 & \tikzmarknode{kr2}{0} \\
+            -1 & 1 & 1 \\
+            0 & 2 & 1
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{kr1}{kr2}
+        \end{tikzpicture}
+        $= 1
+        \begin{vmatrix}
+            1 & 1 \\
+            2 & 1
+        \end{vmatrix}
+        - 1
+        \begin{vmatrix}
+            -1 & 1 \\
+            0 & 1
+        \end{vmatrix}
+        + 0 \cdot \dots
+        = 1\,(1 \cdot 1 - 1 \cdot 2) - 1\,((-1) \cdot 1 - 1 \cdot 0) = -1 + 1 = 0$
+
+        \bigskip
+        $\Delta_3'' =
+        \begin{vmatrix}
+            2 & 1 & 0 \\
+            1 & -1 & 1 \\
+            \tikzmarknode{kr3}{0} & 0 & \tikzmarknode{kr4}{1}
+        \end{vmatrix}
+        = -3 \neq 0$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{kr3}{kr4}
+        \end{tikzpicture}
+        $\Delta_3'' = 0 \cdot \dots + 0 \cdot \dots + 1
+        \begin{vmatrix}
+            2 & 1 \\
+            1 & -1
+        \end{vmatrix}
+        = 1\,(2 \cdot (-1) - 1 \cdot 1) = -3 \neq 0$
+
+        \bigskip
+        $r(A) = 3$
+
+        %-------------------------
+ 
+        \bigskip \bigskip
+        \noindent \textit{\textbf{esempio:}}
+
+        \medskip
+        $A =
+        \begin{pmatrix}
+            1 & 2 & 1 & -1 \\
+            0 & 1 & 2 & 1 \\
+            1 & 1 & -1 & -2
+        \end{pmatrix}$
+        \qquad $3 \times 4$
+
+        \medskip
+        \textit{calcolo i 4 minori di ordine 3 (eliminando in sequenza una colonna)}
+
+        \bigskip
+        $\Delta_3' =
+        \begin{vmatrix}
+            \tikzmarknode{kr5}{2} & 1 & \tikzmarknode{kr6}{-1} \\
+            1 & 2 & 1 \\
+            1 & -1 & -2
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{kr5}{kr6}
+        \end{tikzpicture}
+        $= 2
+        \begin{vmatrix}
+            2 & 1 \\
+            -1 & -2
+        \end{vmatrix}
+        - 1
+        \begin{vmatrix}
+            1 & 1 \\
+            1 & -2
+        \end{vmatrix}
+        - 1
+        \begin{vmatrix}
+            1 & 2 \\
+            1 & -1
+        \end{vmatrix}$
+
+        \medskip
+        \hspace{3.1cm} $= 2\,(2 \cdot (-2) - 1 \cdot (-1)) - 1\,(1 \cdot (-2) - 1 \cdot 1) - 1\,(1 \cdot (-1) - 2 \cdot 1) = -6 + 3 + 3 = 0$
+
+        \bigskip
+        $\Delta_3'' =
+        \begin{vmatrix}
+            \tikzmarknode{kr7}{1} & 1 & -1 \\
+            0 & 2 & 1 \\
+            \tikzmarknode{kr8}{1} & -1 & -2
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{kr7}{kr8}
+        \end{tikzpicture}
+        $= 1
+        \begin{vmatrix}
+            2 & 1 \\
+            -1 & -2
+        \end{vmatrix}
+        + 0 \cdot \dots
+        + 1
+        \begin{vmatrix}
+            1 & -1 \\
+            2 & 1
+        \end{vmatrix}$
+
+        \medskip
+        \hspace{3.1cm} $= 1\,(2 \cdot (-2) - 1 \cdot (-1)) + 1\,(1 \cdot 1 - (-1) \cdot 2) = -3 + 3 = 0$
+
+        \bigskip
+        $\Delta_3''' =
+        \begin{vmatrix}
+            \tikzmarknode{kr9}{1} & 2 & -1 \\
+            0 & 1 & 1 \\
+            \tikzmarknode{kr10}{1} & 1 & -2
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{kr9}{kr10}
+        \end{tikzpicture}
+        $= 1
+        \begin{vmatrix}
+            1 & 1 \\
+            1 & -2
+        \end{vmatrix}
+        + 0 \cdot \dots
+        + 1
+        \begin{vmatrix}
+            2 & -1 \\
+            1 & 1
+        \end{vmatrix}$
+
+        \medskip
+        \hspace{2.9cm} $= 1\,(1 \cdot (-2) - 1 \cdot 1) + 1\,(2 \cdot 1 - (-1) \cdot 1) = -3 + 3 = 0$
+
+        \bigskip
+        $\Delta_3'''' =
+        \begin{vmatrix}
+            \tikzmarknode{kr11}{1} & 2 & 1 \\
+            0 & 1 & 2 \\
+            \tikzmarknode{kr12}{1} & 1 & -1
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{kr11}{kr12}
+        \end{tikzpicture}
+        $= 1
+        \begin{vmatrix}
+            1 & 2 \\
+            1 & -1
+        \end{vmatrix}
+        + 0 \cdot \dots
+        + 1
+        \begin{vmatrix}
+            2 & 1 \\
+            1 & 2
+        \end{vmatrix}$
+
+        \medskip
+        \hspace{3.1cm} $= 1\,(1 \cdot (-1) - 2 \cdot 1) + 1\,(2 \cdot 2 - 1 \cdot 1) = -3 + 3 = 0$
+
+        \bigskip
+        \textit{tutti i minori di ordine 3 sono nulli $\rightarrow$ $r(A) \neq 3$}
+
+        \medskip
+        \textit{cerco un minore di ordine 2 $\neq 0$}
+
+        \medskip
+        $\Delta_2' =
+        \begin{vmatrix}
+            1 & 2 \\
+            0 & 1
+        \end{vmatrix}
+        = 1 \cdot 1 - 2 \cdot 0 = 1 \neq 0$
+
+        \medskip
+        $r(A) = 2$
+
+    \end{grigiopar}
+
+    \bigskip
+    \paragraph{\giallo{\textit{Orlato}}} \phantom{text}
+
+    \noindent \bigskip
+    Sia $A \in \mathbb{K}^{n \times m}$ \qquad
+    $A =
+    \begin{pmatrix}
+        a_{11} & a_{12} & \cdots & a_{1m} \\
+        a_{21} & a_{22} & \cdots & a_{2m} \\
+        \vdots & \vdots & \ddots & \vdots \\
+        a_{n1} & a_{n2} & \cdots & a_{nm}
+    \end{pmatrix}$
+
+    \noindent consideriamo una sottomatrice quadrata avente $k$ righe e $k$ colonne \textit{(di ordine $k$)}
+
+    \noindent \textbf{\textit{Orlare una sottomatrice $k \times k$}} $\rightarrow$ aggiungere una riga e una colonna precedenti o successive a $k$
+
+    %-------------------------
+
+    \begin{grigiopar}
+    
+        \bigskip
+        \noindent \textit{\textbf{esempio di orlati:}}
+    
+        \medskip
+        $A =
+        \begin{pmatrix}
+            1 & 0 & 1 & 0 & \tikzmarknode{orl1}{3} & 1 \\
+            0 & \tikzmarknode{ol1}{1} & 2 & 1 & 1 & 1 \\
+            0 & 0 & \tikzmarknode{ol2}{0} & 1 & \tikzmarknode{orl6}{0} & -1 \\
+            \tikzmarknode{orl3}{2} & 1 & \tikzmarknode{orl7}{0} & 1 & \tikzmarknode{orl5}{0} & \tikzmarknode{orl4}{1} \\
+            0 & 1 & 0 & -1 & \tikzmarknode{orl2}{0} & 1
+        \end{pmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{ol1}{ol2}
+            \cerchia[hlblu]{orl1}{orl2}
+            \cerchia[hlrosa]{orl3}{orl4}
+            \cerchia[hlviola]{orl5}{orl5}
+            \cerchia{ol1}{orl6}
+            \cerchia{ol1}{orl7}
+        \end{tikzpicture}
+        \qquad $5 \times 6$
+
+        \medskip
+        \textit{in questo caso scelgo 2 righe e 2 colonne consecutive, ma possono essere anche non consecutive.}
+    
+        \smallskip
+        \textit{orlo aggiungendo una riga e una colonna \grigio{$\rightarrow$ ottengo una sottomatrice $3 \times 3$}}
+    
+        \textit{aggiungo ad esempio la riga 4 e la colonna 5}
+    
+        \smallskip
+        $\begin{pmatrix}
+            \tikzmarknode{ol3}{1} & 2 & \tikzmarknode{orl8}{1} \\
+            0 & \tikzmarknode{ol4}{0} & \tikzmarknode{orl9}{0} \\
+            \tikzmarknode{orl10}{1} & \tikzmarknode{orl11}{0} & \tikzmarknode{orl12}{0}
+        \end{pmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{ol3}{ol4}
+            \cerchia[hlblu]{orl8}{orl9}
+            \cerchia[hlrosa]{orl10}{orl11}
+            \cerchia[hlviola]{orl12}{orl12}
+        \end{tikzpicture}
+    
+        \medskip
+        \begin{itemize}[noitemsep]
+            \item $A$ \quad $n \times m$
+            \item $A$ ha rango $k$
+            \item $\exists$ minore di ordine $k$ non nullo ($\Delta_k \neq 0$) e tutti i minori di ordine $k+1$ sono nulli ($\Delta_{k+1} = 0$)
+            \item \mbox{$\exists$ minore di ordine $k$ non nullo ($\Delta_k \neq 0$) e tutti i minori di ordine $k+1$ che lo contengono sono nulli ($\Delta_{k+1} = 0$)}
+        \end{itemize}
+
+        \medskip
+        $A =
+        \begin{pmatrix}
+            1 & 1 & \tikzmarknode{ol7}{-1} & 2 & -1 \\
+            0 & \tikzmarknode{ol8}{0} & 1 & 0 & 0 \\
+            1 & 1 & 0 & 2 & -1
+        \end{pmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{ol7}{ol8}
+        \end{tikzpicture}
+        \qquad $3 \times 5$
+
+        \medskip
+        $\Delta_2 =
+        \begin{vmatrix}
+            1 & -1 \\
+            0 & 1
+        \end{vmatrix}
+        = 1 \cdot 1 - (-1) \cdot 0 = 1 \neq 0$
+
+        \bigskip
+        \mbox{\textit{considero solo i minori di ordine 3 che contengono $\Delta_2$ $\rightarrow$ orlo con la riga 3 e una colonna tra la 1, 4 o 5}}
+
+        \smallskip
+        $\Delta_3' =
+        \begin{vmatrix}
+            1 & 1 & \tikzmarknode{ol9}{-1} \\
+            0 & \tikzmarknode{ol10}{0} & 1 \\
+            1 & 1 & 0
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{ol9}{ol10}
+        \end{tikzpicture}
+        $= 0 \cdot \dots + 0 \cdot \dots - 1
+        \begin{vmatrix}
+            1 & 1 \\
+            1 & 1
+        \end{vmatrix}
+        = -1\,(1 \cdot 1 - 1 \cdot 1) = 0$
+
+        
+        \bigskip
+        $\Delta_3'' =
+        \begin{vmatrix}
+            1 & \tikzmarknode{ol11}{-1} & 2 \\
+            \tikzmarknode{ol12}{0} & 1 & 0 \\
+            1 & 0 & 2
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{ol11}{ol12}
+        \end{tikzpicture}
+        $= 0 \cdot \dots + 1
+        \begin{vmatrix}
+            1 & 2 \\
+            1 & 2
+        \end{vmatrix}
+        + 0 \cdot \dots
+        = 1\,(1 \cdot 2 - 2 \cdot 1) = 0$
+
+        \bigskip
+        $\Delta_3''' =
+        \begin{vmatrix}
+            1 & \tikzmarknode{ol13}{-1} & -1 \\
+            \tikzmarknode{ol14}{0} & 1 & 0 \\
+            1 & 0 & -1
+        \end{vmatrix}$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{ol13}{ol14}
+        \end{tikzpicture}
+        $= 0 \cdot \dots + 1
+        \begin{vmatrix}
+            1 & -1 \\
+            1 & -1
+        \end{vmatrix}
+        + 0 \cdot \dots
+        = 1\,(1 \cdot (-1) - (-1) \cdot 1) = 0$
+
+        \bigskip
+        \textit{$\Delta_2 \neq 0$ e tutti i $\Delta_3 = 0$}
+
+        \medskip
+        $r(A) = 2$
+    \end{grigiopar}
+
+    

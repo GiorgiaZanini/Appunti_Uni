@@ -1,0 +1,194 @@
+% ==================== PACCHETTI ====================
+
+% --- Codifica e lingua ---
+\usepackage[utf8]{inputenc}             % codifica input UTF-8
+\usepackage[T1]{fontenc}                % codifica font output
+\usepackage[english,italian]{babel}     % italian è la lingua principale
+    \frenchspacing                      % Rimuove gli spazi extra prima della punteggiatura (dati dalla versione italiana)
+                                        % Disabilita il frontespizio automatico di babel
+\renewcommand{\maketitle}{}
+
+% --- Geometria pagina ---
+\usepackage[letterpaper, top=2cm, bottom=2cm, left=3cm, right=3cm, marginparwidth=1.75cm]{geometry}
+
+% --- Matematica ---
+\usepackage{bm}
+\usepackage{amsmath,amssymb}
+\usepackage{cancel}
+
+% --- Grafica e figure ---
+\usepackage{graphicx}
+\graphicspath{{img}}
+\usepackage{wrapfig}
+\usepackage[export]{adjustbox}
+\usepackage{caption}
+\usepackage{float}
+
+% --- Layout e colonne ---
+\usepackage{enumitem}
+\usepackage{multicol}
+
+% --- Commenti multiriga ---
+\usepackage{comment}                    % \begin{comment} ... \end{comment}
+
+% --- Stile sezioni ---
+\usepackage{sectsty}
+
+% --- Link nel PDF ---
+\usepackage{hyperref}                   % link cliccabili nel PDF
+
+% --- tabelle ---
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{diagbox}
+\usepackage{tabularx}
+\usepackage{array}
+
+% --- TikZ e librerie ---
+\usepackage{expl3}                      % necessario per tikzmark, evita parole spurie nel PDF
+\usepackage{xparse}                     % necessario per tikzmark, evita parole spurie nel PDF
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, shapes}
+\usetikzlibrary{fit, tikzmark}
+
+% --- Colori ---
+\usepackage[dvipsnames]{xcolor}
+\usepackage[table]{xcolor} % celle tabella
+
+% --- Evidenziatori (soul) ---
+\usepackage{soulutf8} % evidenziatori
+
+% --- Manipolazione stringhe (per gli evidenziatori matematici) ---
+\usepackage{xstring}
+
+% --- Simboli e font speciali ---
+\usepackage{pifont}
+%\ding{51}   % ✓
+%\ding{55}   % ✗
+\usepackage{textcomp}
+
+
+% ==================== COLORI ====================
+
+% --- Testo colorato ---
+\definecolor{myyellow}{RGB}{210,150,20}
+\definecolor{mylightgray}{gray}{0.8}
+\colorlet{myviolet}{violet!80!black}
+
+% --- Colore evidenziatori ---
+\definecolor{hlgiallo}{RGB}{255,255,180}
+\definecolor{hlverde}{RGB}{220,240,220}
+\definecolor{hlblu}{RGB}{220,235,245}
+\definecolor{hlviola}{RGB}{235,225,245}
+\definecolor{hlrosa}{RGB}{245,225,235}
+\definecolor{hlarancione}{RGB}{245,230,210}
+
+% --- Celle tabella colorate ---
+\definecolor{cgreen}{RGB}{180, 220, 180}
+\definecolor{cred}{RGB}{220, 180, 180}
+
+
+% ==================== STILE SEZIONI ====================
+\sectionfont{\color{red!70!black}}
+\subsectionfont{\color{cyan!70!black}}
+\subsubsectionfont{\color{teal!60!white!70!green}}
+
+
+% ==================== COMANDI: TESTO COLORATO ====================
+\newcommand{\giallo}[1]{\textcolor{myyellow}{#1}}
+\newcommand{\grigio}[1]{\textcolor{mylightgray}{#1}} % inline
+\newcommand{\viola}[1]{\textcolor{myviolet}{#1}}
+
+\newenvironment{grigiopar}{\color{mylightgray}}{} % \begin{grigiopar} - \end{grigiopar}
+
+
+% ==================== COMANDI: EVIDENZIATORI (soul, testo) ====================
+\newcommand{\hly}[1]{{\sethlcolor{hlgiallo}\hl{#1}}}
+\newcommand{\hlg}[1]{{\sethlcolor{hlverde}\hl{#1}}}
+\newcommand{\hlb}[1]{{\sethlcolor{hlblu}\hl{#1}}}
+\newcommand{\hlp}[1]{{\sethlcolor{hlviola}\hl{#1}}}
+\newcommand{\hlr}[1]{{\sethlcolor{hlrosa}\hl{#1}}}
+\newcommand{\hlo}[1]{{\sethlcolor{hlarancione}\hl{#1}}}
+
+
+% ==================== COMANDI: FONT MATEMATICO ====================
+\newcommand{\mathfont}[1]{{\fontfamily{LinuxLibertineT-OsF}\selectfont #1}}
+
+
+% ==================== COMANDI: EVIDENZIATORI MATEMATICI ====================
+% evidenziatori che coprono le frazioni (o comunque seguono l'ambiente matematico)
+%dollaro "neutro" costruito senza scrivere $ come carattere math
+\begingroup 
+\lccode`\?=`\$
+\lowercase{\endgroup\edef\dollarother{?}}%
+%comando base: toglie i $ se ci sono, poi evidenzia la formula
+\newcommand{\hlbase}[2]{%
+  \edef\hltmp{\detokenize{#2}}%
+  \StrSubstitute{\hltmp}{\dollarother}{}[\hlclean]%
+  {\setlength{\fboxsep}{1pt}\colorbox{#1}{$\displaystyle \scantokens\expandafter{\hlclean}\noexpand$}}%
+}
+%hl
+\newcommand{\hlym}[1]{\hlbase{hlgiallo}{#1}}
+\newcommand{\hlgm}[1]{\hlbase{hlverde}{#1}}
+\newcommand{\hlbm}[1]{\hlbase{hlblu}{#1}}
+\newcommand{\hlpm}[1]{\hlbase{hlviola}{#1}}
+\newcommand{\hlrm}[1]{\hlbase{hlrosa}{#1}}
+\newcommand{\hlom}[1]{\hlbase{hlarancione}{#1}}
+
+
+% ==================== COMANDI: GRAFICA ====================
+\NewDocumentCommand{\myimage}{O{0} O{\textwidth} m}{%
+  \resizebox{#2}{!}{\rotatebox{#1}{\includegraphics[keepaspectratio]{#3}}}%
+}
+
+\newcommand{\mybox}[2][\textwidth]{%
+  \setlength{\fboxsep}{10pt}%
+  \noindent \fbox{%
+    \parbox{#1}{#2}%
+  }%
+}
+
+\newcommand{\cerchia}[3][none]{%
+    \node[draw=mylightgray, fill=#1, fill opacity=0.3, rounded corners, inner sep=3pt, fit={(#2)(#3)}] {};%
+}
+% uso:
+%   nella matrice:  \tikzmarknode{nome_unico}{elemento}
+%   nel tikzpicture:
+%     \begin{tikzpicture}[overlay, remember picture]
+%       riga:    \cerchia{primo_nodo_riga}{ultimo_nodo_riga}
+%       colonna: \cerchia{primo_nodo_colonna}{ultimo_nodo_colonna}
+%       evidenziato: \cerchia[colore]{primo_nodo}{ultimo_nodo}
+%     \end{tikzpicture}
+
+
+% --- Note d'uso ---
+
+% Minipage affiancate:
+%
+%   \noindent                               -> evita lo spazio orizzontale dell'indentazione prima della minipage
+%   \begin{minipage}[t]{0.4\textwidth}      -> [t] -> Allineamento verticale [t] = top, [c] = center, [b] = bottom
+%                                           -> {0.4\textwidth} -> larghezza: frazione della larghezza della pagina
+%
+%       \vspace{0pt}                        -> forza l'allineamento al top (senza, le minipage si centrano verticalmente)
+%       \footnotesize                       -> dimensione testo: \large > \normalsize > \small > \footnotesize > \scriptsize > \tiny
+%       \centering                          -> mette il testo al centro della minipage
+%       
+%       ...
+%
+%   \end{minipage}%                         -> il % evita lo spazio orizzontale indesiderato tra le minipage
+%   \hspace{0.5cm}%                         -> spazio orizzontale tra le due minipage
+%   \begin{minipage}[t]{0.5\textwidth}      -> la somma delle larghezze delle due minipage più lo spazio \hspace non deve superare la larghezza totale della pagina
+%       \vspace{0pt}
+%       
+%       ...
+%
+%   \end{minipage}
+%
+%
+% Note:
+%   - Float: \begin{table} e \begin{figure} non funzionano dentro una minipage -> usare \captionof{table}{...} e \captionof{figure}{...} (richiede il pacchetto caption)
+%   - Footnote: le note a piè di pagina appaiono in fondo alla minipage, non alla pagina -> usare \footnotemark dentro e \footnotetext fuori per il comportamento normale
+%   - Colore: \color{...} rimane confinato alla minipage, non si propaga fuori
+%   - Minipage annidate: le larghezze sono relative alla minipage esterna, non alla pagina
+%   - \linewidth vs \textwidth: dentro una minipage usare \linewidth (relativo alla minipage)
+%     invece di \textwidth (che si riferisce sempre alla pagina intera)

@@ -1,0 +1,134 @@
+\noindent I vettori $v_1, v_2, \dots, v_n \in V$ si dicono \textit{generatori} dello spazio $V$ $\rightarrow$ se ogni $v \in V$ può essere scritto come combinazione lineare di $v_1, v_2, \dots, v_n$:
+\[
+\forall v \in V, \quad v = a_1 v_1 + \dots + a_n v_n, \quad a_i \in \mathbb{K}
+\]
+
+\noindent \textcolor{mylightgray}{Se esiste anche un solo vettore che non può essere scritto come combinazione lineare dei $v_i$ $\rightarrow$ allora i $v_i$ non generano $V$.}
+
+
+
+\bigskip
+\noindent \textcolor{mylightgray}{\textit{esempi:}}
+
+
+\bigskip
+\noindent \textcolor{mylightgray}{$v_1=(1,0), v_2=(1,1), v_3=(-1,1)$ \quad $\in \mathbb{R}^2$}
+\qquad \textcolor{mylightgray}{$\longrightarrow$ scelgo il vettore più generico possibile $\rightarrow$ $(x,y)$}
+
+\noindent \textcolor{mylightgray}{$(x,y) = a_1(1,0) + a_2(1,1) + a_3(-1,1)$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+    \begin{cases}
+        (a_1 \cdot 1) + (a_2 \cdot 1) + (a_3 \cdot (-1)) = x \\
+        (a_1 \cdot 0) + (a_2 \cdot 1) + (a_3 \cdot 1) = y
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 + a_2 - a_3 = x \\
+        a_2 + a_3 = y
+    \end{cases}
+$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{scelgo $a_3$ come \textit{\textbf{incognita libera}} $\rightarrow$ posso dargli qualsiasi valore}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 + a_2 = x + a_3 \\
+        a_2 = y - a_3
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 + y - a_3 = x + a_3 \quad \leftarrow \text{sostituisco } a_2 \\
+        a_2 = y - a_3
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = - y + a_3 + x + a_3 \\
+        a_2 = y - a_3
+    \end{cases}
+$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = x - y + 2a_3 \\
+        a_2 = y - a_3 \\
+        a_3 = a_3
+    \end{cases}
+$}
+\textcolor{mylightgray}{scelgo $(1,4)$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = 1 - 4 + 2a_3 \\
+        a_2 = 4 - a_3 \\
+        a_3 = a_3
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = -3 \\
+        a_2 = 4 \\
+        a_3 = 0 \quad \leftarrow \text{scelgo di mettere } a_3 = 0 
+    \end{cases}
+$}
+
+\medskip
+\noindent \textcolor{mylightgray}{Se scelgo più incognite libere, un vettore può essere scritto come combinazione lineare in più modi.}
+
+
+
+
+
+\bigskip
+\noindent \textcolor{mylightgray}{$v_1=(1,0,-1), v_2=(1,0,1)$ \quad $\in \mathbb{R}^3$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+    \begin{cases}
+        (a_1 \cdot 1) + (a_2 \cdot 1) = x \\
+        (a_1 \cdot 0) + (a_2 \cdot 0) = y \\
+        (a_1 \cdot (-1)) + (a_2 \cdot 1) = z
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 + a_2 = x \\
+        0 = y \quad \qquad \longleftarrow \alert\\
+        -a_1 + a_2 = z
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        2a_2 = x + z \\
+        2a_1 = x - z
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_2 = \frac{1}{2} (x + z) \\
+        a_1 = \frac{1}{2} (x - z)
+    \end{cases}
+$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$(2,0,3)$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = - \frac{1}{2} \\
+        a_2 = \frac{5}{2}
+    \end{cases}
+$}
+\quad \textcolor{mylightgray}{$(2,1,2)$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = 0 \\
+        a_2 = 2
+    \end{cases}
+$}
+\textcolor{mylightgray}{ma $1 \ne 0$}

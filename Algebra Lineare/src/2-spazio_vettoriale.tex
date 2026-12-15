@@ -1,0 +1,141 @@
+\section{Spazio vettoriale}
+
+    ($V$) Uno spazio vettoriale è un insieme definito su un campo $\mathbb{K}$.
+
+    \medskip
+    \noindent $\mathbb{K}$ $\rightarrow$ si identifica tipicamente con $\mathbb{R}$ (campo dei numeri reali) o $\mathbb{C}$ (campo dei numeri complessi, estensione del campo reale).
+
+    \medskip
+    \noindent Gli elementi di uno spazio vettoriale $V$ dipendono dalla definizione specifica dello spazio, e possono essere: 
+    
+    \begin{itemize}[noitemsep, topsep=0pt, partopsep=0pt, parsep=0pt, leftmargin=*]
+    
+        \item \textit{vettori} \textcolor{mylightgray}{$\rightarrow$ spazio vettoriale dei vettori a n dimensioni}
+
+        \textcolor{mylightgray}{$\mathbb{R}^3 \quad v = (1, 2, 3)$}
+        \qquad
+        \textcolor{mylightgray}{$\mathbb{C}^3 \quad w = (1, i, 2-i)$}
+
+        \medskip
+        \item \textit{matrici} \textcolor{mylightgray}{$\rightarrow$ spazio delle matrici a n righe ed m colonne}
+
+        \medskip
+        \textcolor{mylightgray}{
+            $A = 
+            \begin{pmatrix}
+                a_{11} & a_{12} & \cdots & a_{1m} \\
+                a_{21} & a_{22} & \cdots & a_{2m} \\
+                \vdots & \vdots & \ddots & \vdots \\
+                a_{n1} & a_{n2} & \cdots & a_{nm}
+            \end{pmatrix} 
+            \in \mathbb{K}^{n \times m}$
+        }
+
+        \medskip
+        \item \textit{polinomi} \textcolor{mylightgray}{$\rightarrow$ spazio dei polinomi di grado inferiore a un certo grado n}
+
+        \textcolor{mylightgray}{$\mathbb{K}_{\leq n} [x]$}
+        \qquad
+        \textcolor{mylightgray}{$\mathbb{R}_{\leq 3} [x]$ \quad $P_2 = 1 + 5x - 7x^2 + x^3$}
+        
+    \end{itemize}
+
+    \medskip
+    \medskip
+    \noindent Su uno spazio vettoriale $V$ sono definite due operazioni fondamentali:
+    
+    \begin{itemize}[noitemsep, topsep=0pt, partopsep=0pt, parsep=0pt, leftmargin=*]
+    
+        \item la somma tra elementi di $V$ \textcolor{mylightgray}{$\rightarrow$ $v_1 + v_2 \in V$}
+        \qquad \textcolor{mylightgray}{caso particolare $\rightarrow$ $0_V$ $\rightarrow$ $v + 0_V = v$}
+        
+        \item il prodotto tra uno scalare \textcolor{mylightgray}{(numero normale)} $\lambda \in \mathbb{K}$ e un elemento di $V$ \textcolor{mylightgray}{$\rightarrow$ $\lambda v \in V$ \quad $\lambda \in \mathbb{K}$}
+        
+    \end{itemize}
+
+    \subsection{Sottospazio vettoriale}
+
+    $W$ si dice sottospazio vettoriale di $V$ ($W \subseteq V$) $\rightarrow$ se è esso stesso uno spazio vettoriale rispetto alle operazioni definite su $V$.
+
+    \noindent \textcolor{mylightgray}{un sottospazio è un contenitore più piccolo di $V$ che conserva le stesse operazioni interne}
+
+    \medskip
+    \noindent \textbf{\textit{proprietà:}}
+
+    \begin{itemize}[noitemsep, topsep=0pt, partopsep=0pt, parsep=0pt, leftmargin=*]
+
+        \item \textit{somma} \textcolor{mylightgray}{$\rightarrow$ $v_1, v_2 \in W$ \quad $\Rightarrow$ \quad $v_1 + v_2 \in W$}
+
+        \item \textit{prodotto per scalare} \textcolor{mylightgray}{$\rightarrow$ $\lambda \in \mathbb{K}, v \in W$ \quad $\Rightarrow$ \quad $\lambda v \in W$}
+
+        \item \textit{contiene il vettore nullo} \textcolor{mylightgray}{$\rightarrow$ $0_V \in W$}
+
+    \end{itemize}
+
+    \medskip
+    \noindent \textcolor{mylightgray}{un sottospazio vettoriale deve anche rispettare determinati criteri}
+
+    \medskip
+    \noindent \textcolor{mylightgray}{\textit{esempi:}}
+
+    \medskip
+    \noindent \textcolor{mylightgray}{$\mathbb{R}^3$ \quad $W \subset \mathbb{R}^3$ \quad $W = \{ (x,y,z) \in \mathbb{R}^3 \mid x+y-z = 0 \}$}
+
+    \noindent \hspace{19.2 em} \textcolor{mylightgray}{$\downarrow$}
+
+    \noindent \hspace{17.3 em} \textcolor{mylightgray}{condizioni}
+
+    \medskip
+    \noindent \textcolor{mylightgray}{$v_1 = (1, 1, 2)$ \quad $\rightarrow$ \quad $v_1 \in V$ \quad $v_1 \in W$}
+
+    \medskip
+    \noindent \textcolor{mylightgray}{$v_2 = (1, 1, 1)$ \quad $\rightarrow$ \quad $v_2 \in V$ \quad $v_2 \notin W$}
+
+    \medskip
+    \noindent \textcolor{mylightgray}{$v_3 = (2, 0, 2)$ \quad $\rightarrow$ \quad $v_3 \in V$ \quad $v_3 \in W$}
+
+    \medskip
+    \noindent \textcolor{mylightgray}{$v_1 + v_3= (3, 1, 4)$ \quad $\rightarrow$ \quad $v_1 + v_3 \in V$ \quad $v_1 + v_3 \in W$}
+    
+    \bigskip
+    \bigskip
+    \noindent
+    \textcolor{mylightgray}{
+        $\mathbb{R}^{2 \cdot 2}$ \quad 
+        %
+        $U = \left\{ 
+        \begin{pmatrix}
+            x & y \\
+            z & t \\
+        \end{pmatrix}
+        \;\middle|\; 
+        \begin{pmatrix}
+            x & y \\
+            y & 0 \\
+        \end{pmatrix}
+        \right\}$
+    }
+
+    \medskip
+    \noindent
+    \textcolor{mylightgray}{
+        $A_1 = 
+        \begin{pmatrix}
+            8 & -1 \\
+            -1 & 0 \\
+        \end{pmatrix}$
+        \quad $\rightarrow$ \quad $A_1 \in U$
+    }
+
+    \medskip
+    \noindent
+    \textcolor{mylightgray}{
+        $A_2 = 
+        \begin{pmatrix}
+            5 & 1 \\
+            -1 & 0 \\
+        \end{pmatrix}$
+        \quad $\rightarrow$ \quad $A_2 \notin U$
+    }
+
+    

@@ -1,0 +1,78 @@
+\noindent Sia $V$ uno spazio vettoriale su un campo $\mathbb{K}$ e siano dati vettori $v_1, v_2, \dots, v_n \in V$.
+        
+\medskip
+\noindent
+Un vettore $v \in V$ si dice \textit{combinazione lineare} di $v_1, \dots, v_n$ se esistono scalari $a_1, \dots, a_n \in \mathbb{K}$ tali che:
+\[
+v = a_1 v_1 + a_2 v_2 + \dots + a_n v_n
+\]
+
+\begin{center}
+    \textcolor{mylightgray}{$v$ può essere "costruito" combinando i vettori $v_i$ con gli scalari $a_i$}
+\end{center}
+
+\medskip
+\noindent \textcolor{mylightgray}{\textit{esempi:}}
+
+\medskip
+\noindent \textcolor{mylightgray}{$a_1$} \textcolor{mylightgray}{$v_1$} 
+\hspace{0.95 em} \textcolor{mylightgray}{$a_2$} \textcolor{mylightgray}{$v_2$} 
+\hspace{2.45 em} \textcolor{mylightgray}{$v$}
+
+\noindent \textcolor{mylightgray}{$\downarrow$} 
+\hspace{0.15 em} \textcolor{mylightgray}{$\downarrow$} 
+\hspace{1.45 em} \textcolor{mylightgray}{$\downarrow$} 
+\hspace{0.15 em} \textcolor{mylightgray}{$\downarrow$} 
+\hspace{2.8 em} \textcolor{mylightgray}{$\downarrow$}
+
+\noindent \textcolor{mylightgray}{$2(1,1) -3(0,2) = (2,-4)$ \quad $\in \mathbb{R}^2$}
+
+
+\bigskip
+\noindent \textcolor{mylightgray}{$v_1 = (1,0), v_2 = (0,-1), v = (2,3)$ \quad $\in \mathbb{R}^2$}
+
+\noindent \textcolor{mylightgray}{$a_1(1,0) + a_2(0,-1) = (2,3)$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{ $
+    \begin{cases}
+        (a_1 \cdot 1) + (a_2 \cdot 0) = 2 \quad \leftarrow \text{prima componente di ogni vettore}\\
+        (a_1 \cdot 0) + (a_2 \cdot (-1)) = 3 \quad \leftarrow \text{seconda componente di ogni vettore}
+    \end{cases}
+$ }
+
+\smallskip
+\noindent \textcolor{mylightgray}{ $
+    \begin{cases}
+        a_1 = 2 \quad \leftarrow \text{uguale alla prima componente del vettore } v \\
+        -a_2 = 3 \quad \leftarrow \text{uguale alla seconda componente del vettore } v
+    \end{cases}
+$ }
+\textcolor{mylightgray}{ $
+    \begin{cases}
+        a_1 = 2 \\
+        a_2 = -3
+    \end{cases}
+$ }
+
+
+\bigskip
+\noindent \textcolor{mylightgray}{$v_1 = (1,0,2), v_2 = (-1,0,2), v = (1,5,3)$ \quad $\in \mathbb{R}^3$}
+
+\noindent \textcolor{mylightgray}{$a_1(1,0,2) + a_2(-1,0,2) = (1,5,3)$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{ $
+    \begin{cases}
+        (a_1 \cdot 1) + (a_2 \cdot (-1)) = 1 \\
+        (a_1 \cdot 0) + (a_2 \cdot 0) = 5 \\
+        (a_1 \cdot 2) + (a_2 \cdot 2) = 3
+    \end{cases}
+$ }
+\textcolor{mylightgray}{ $
+    \begin{cases}
+        a_1 -a_2 = 1 \\
+        0 = 5 \quad \leftarrow \text{\textit{equazione impossibile}}\\
+        \cdots
+    \end{cases}
+$ }

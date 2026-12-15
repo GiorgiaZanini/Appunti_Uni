@@ -1,0 +1,395 @@
+\grigio{\textit{(è sempre un numero reale)}}
+
+\noindent \textit{\textbf{solo per matrici quadrate}}
+
+\begin{itemize}
+    \item \hly{$A_2$} \qquad \textcolor{mylightgray}{(di ordine 2) \quad $A \in \mathbb{K}^{2 \times 2}$}
+        \[
+            A=
+            \begin{pmatrix}
+                a & b \\
+                c & d
+            \end{pmatrix}
+            \qquad
+            \textcolor{mylightgray}{\text{determinante} \leftarrow}\text{ }
+            \text{\hly{$|A|= ad-bc$}}
+        \]
+        \textcolor{mylightgray}{\textit{esempio:}}
+        \textcolor{mylightgray}{$
+            A=
+            \begin{pmatrix}
+                3 & 1 \\
+                -2 & 1
+            \end{pmatrix}
+            \qquad
+            |A|= (3 \cdot 1) - (1 \cdot (-2)) = 3 + 2 = 5
+        $}
+    \bigskip
+    \newpage
+    \item \hly{$A_n$}
+    
+    \textcolor{myyellow}{\textbf{\textit{Teorema di Laplace}}}
+
+    \vspace{-1em}
+    \begin{enumerate}
+        \item fisso una riga generica i o una colonna generica j 
+        \quad \textcolor{mylightgray}{(che verrà "cancellata"/non considerata) \\ possibilmente quella che contiene più 0}
+
+        $\displaystyle |A| = \sum_{j=1}^{n} a_{ij} \text{\hlb{$C_{ij}$}}$ 
+        \quad \grigio{$\rightarrow$ sviluppo per riga $i$}
+        \quad \grigio{$\rightarrow |A| = a_{i1} C_{i1} + a_{i2} C_{i2} + \dots + a_{in} C_{in}$}
+
+        $\displaystyle |A| = \sum_{i=1}^{n} a_{ij} \text{\hlb{$C_{ij}$}}$ 
+        \quad \grigio{$\rightarrow$ sviluppo per colonna $j$}
+
+        \bigskip
+        \qquad
+        \begin{minipage}[t]{0.5\textwidth}
+            \vspace{0pt}
+
+            \hlb{$C_{ij}$} $\rightarrow$ \giallo{\textbf{\textit{complemento algebrico} / \hlb{\textit{cofattore}}}} $\rightarrow$ 
+            
+        \end{minipage}%
+        \begin{minipage}[t]{0.42\textwidth}
+            \vspace{0pt}
+
+            \hlg{determinante} ottenuto eliminando la riga e la colonna a cui appartiene l'elemento $a_{ij}$
+
+            \medskip
+            Sia $A = (a_{ij})_{n \times n}$:
+
+            \medskip
+            \qquad \hlb{$C_{ij} = (-1)^{i+j} \det(M_{ij})$}
+
+            \begin{grigiopar}
+                \hspace{3.65cm} $\downarrow$
+
+                \qquad\qquad $M_{ij}$ è la sottomatrice ottenuta
+
+                \qquad\qquad eliminando riga $i$ e colonna $j$
+
+                \smallskip
+                \begin{small}
+                    \quad se $i+j$ = pari $\rightarrow$ $C_{ij}$ 
+                    
+                    \quad se $i+j$ = dispari $\rightarrow$ $-C_{ij}$ \textit{\grigio{$\rightarrow$ cambia segno}}
+                \end{small}
+            \end{grigiopar}
+            
+        \end{minipage}
+
+        \medskip
+        \item sommo tutti i determinanti ottenuti dalle sottomatrici
+    \end{enumerate}
+
+    \begin{grigiopar}
+        \noindent \textit{\textbf{esempi:}}
+        \begin{itemize}[leftmargin=*]
+            \item \hly{$3\times 3$}
+            \medskip
+
+            $A =
+            \begin{pmatrix}
+            1 & -1 & 2\\
+            3 & 1 & -1\\
+            \tikzmarknode{a}{-2} & 0 & \tikzmarknode{b}{1}
+            \end{pmatrix}$
+            \begin{tikzpicture}[overlay, remember picture]
+                \cerchia{a}{b}
+            \end{tikzpicture}
+            \qquad \grigio{scelgo la terza riga: $-2, 0, 1$}
+
+            \medskip
+            $|A| = (-2)
+            \begin{vmatrix}
+            -1 & 2\\
+            1 & -1
+            \end{vmatrix}
+            + 0 \cdot \dots
+            + 1
+            \begin{vmatrix}
+            1 & -1\\
+            3 & 1
+            \end{vmatrix}$
+
+            \medskip
+            $(-2)((-1)(-1) - 2\cdot 1) + 1((1)(1) - (-1)\cdot 3) = (-2)(1-2) + 1(1+3) = 2 + 4 = 6$
+
+
+            \bigskip \bigskip
+            \item \hly{$4\times 4$}
+
+            \textit{stesso procedimento: scegliere riga/colonna con più 0, calcolare cofattori $3\times 3$}
+
+            \medskip
+            $A =
+            \begin{pmatrix}
+                \tikzmarknode{c}{2} & -1 & 0 & \tikzmarknode{d}{0} \\
+                -1 & 1 & 0 & 0 \\
+                0 & 0 & 3 & 1 \\
+                0 & 0 & 2 & -1
+            \end{pmatrix}$
+
+            \medskip
+            $|A| = \quad 2
+            \begin{vmatrix}
+            \tikzmarknode{e}{-1} & 0 & \tikzmarknode{f}{0} \\
+            0 & 3 & 1 \\
+            0 & 2 & -1
+            \end{vmatrix}
+            + 1
+            \begin{vmatrix}
+            \tikzmarknode{g}{-1} & 0 & \tikzmarknode{h}{0} \\
+            0 & 3 & 1 \\
+            0 & 2 & -1
+            \end{vmatrix}$
+            \quad
+            \medskip
+            $= \quad (2)(-1)
+            \begin{vmatrix}
+            3 & 1 \\
+            2 & -1
+            \end{vmatrix}
+            + 1 \, (-1)
+            \begin{vmatrix}
+            3 & 1 \\
+            2 & -1
+            \end{vmatrix}
+            \quad
+            =$
+            
+            \medskip
+            $= -2 \, (-5) - 1 \, (-3-2) = +10 + 5 = 15$
+
+            \begin{tikzpicture}[overlay, remember picture]
+                \cerchia{c}{d}
+                \cerchia{e}{f}
+                \cerchia{g}{h}
+            \end{tikzpicture}
+        \end{itemize}
+    \end{grigiopar}
+\end{itemize}
+
+\paragraph{\giallo{\textit{Proprietà dei determinanti}}}
+\begin{enumerate}[leftmargin=*]
+    \item Casi in cui \textbf{\textit{il determinante è zero}}
+    
+    \begin{enumerate}
+        \item Se almeno una riga/colonna è tutta costituita da soli 0 $\rightarrow$ \(|A| = 0\)
+    
+        \item Se due righe/colonne sono uguali o proporzionali \grigio{\textit{(esempio il doppio)}} $\rightarrow$ \(|A| = 0\)
+        
+        \item Se una riga/colonna è combinazione lineare di altre righe/colonne parallele $\rightarrow$ $|A| = 0$
+    
+        \smallskip
+        \begin{minipage}[c]{0.25\textwidth}
+            \vspace{0pt}
+            
+            \begin{grigiopar}
+                $A =
+                \begin{pmatrix}
+                \tikzmarknode{j}{1} & 2 & \tikzmarknode{k}{-1} \\
+                \tikzmarknode{l}{3} & 1 & \tikzmarknode{m}{7} \\
+                4 & 3 & 6
+                \end{pmatrix}$
+                \begin{tikzpicture}[overlay, remember picture]
+                    \cerchia{j}{k}
+                    \cerchia{l}{m}
+                \end{tikzpicture}
+            \end{grigiopar}
+            
+        \end{minipage}
+        \begin{minipage}[c]{0.5\textwidth}
+            \vspace{0pt}
+    
+            \grigio{\textit{la terza riga è combinazione lineare della prima e della seconda riga (R1 + R2 = R3)}}
+            
+        \end{minipage}
+    \end{enumerate}
+
+    \medskip
+    \item Determinante della \textbf{\textit{trasposta}} $\rightarrow$ $|A| = |A^T|$
+
+    \smallskip
+    \begin{grigiopar}
+        \quad
+        $A = \begin{pmatrix} 
+            a_{11} & a_{12} \\ 
+            a_{21} & a_{22} 
+        \end{pmatrix}
+        \qquad \qquad
+        A^T = \begin{pmatrix} 
+            a_{11} & a_{21} \\ 
+            a_{12} & a_{22} 
+        \end{pmatrix}$
+
+        $|A| = a_{11}a_{22} - a_{12}a_{21}$
+        \qquad
+        $|A^T| = a_{11}a_{22} - a_{12}a_{21}$
+    \end{grigiopar}
+
+    \medskip
+    \item \textbf{\textit{Matrici triangolari}} $\rightarrow$ il determinante è il prodotto degli elementi sulla diagonale principale
+
+    \grigio{$|A| = a_{11}a_{22} \dots a_{mm}$}
+
+    \medskip
+    \item \textbf{\textit{Scambiando due righe/colonne parallele}} $\rightarrow$ il determinante cambia segno \grigio{$\rightarrow$ $|A'| = -|A|$}
+
+    \medskip
+    \begin{grigiopar}
+        \fbox{
+            \parbox{0.9\textwidth}{
+
+                \smallskip
+                \centerline{\textbf{\textit{esempio unendo le proprietà 3 e 4}}} 
+
+                \medskip        
+                $|A| =
+                \begin{vmatrix}
+                    0 & 0 & 2 & 7 \\
+                    0 & 0 & 0 & -1 \\
+                    3 & 5 & 4 & 10 \\
+                    0 & 3 & 5 & 19
+                \end{vmatrix}
+                = \quad
+                -\begin{vmatrix}
+                    \tikzmarknode{n}{3} & 5 & 4 & \tikzmarknode{o}{10} \\
+                    0 & 0 & 0 & -1 \\
+                    0 & 0 & 2 & 7 \\
+                    \tikzmarknode{p}{0} & 3 & 5 & \tikzmarknode{q}{19}
+                \end{vmatrix}
+                \quad = \quad
+                \begin{vmatrix}
+                    3 & 5 & 4 & 10 \\
+                    \tikzmarknode{r}{0} & 3 & 5 & \tikzmarknode{s}{19} \\
+                    0 & 0 & 2 & 7 \\
+                    \tikzmarknode{t}{0} & 0 & 0 & \tikzmarknode{u}{-1}
+                \end{vmatrix}
+                \quad = 3 \cdot 3 \cdot 2 \cdot (-1) = -18$
+
+                \begin{tikzpicture}[overlay, remember picture]
+                    \cerchia{n}{o}
+                    \cerchia{p}{q}
+                    \cerchia{r}{s}
+                    \cerchia{t}{u}
+                \end{tikzpicture}
+
+                \smallskip
+                \hspace*{4.7cm} $R_1 \leftrightarrow R_3$ \hspace{1.8cm} $R_2 \leftrightarrow R_4$
+
+                \hspace*{7.45cm} \textit{matrice triangolre}
+            }
+        }
+    \end{grigiopar}
+    
+    \medskip
+    \item \textbf{\textit{Moltiplico tutti gli elementi di una riga/colonna per uno scalare $\beta \in \mathbb{R}$}} $\rightarrow$ $|A'| = \beta \, |A|$
+
+    \begin{itemize}
+        \item moltiplico $k$ righe/colonne parallele $\beta$ $\rightarrow$ $|A'| = \beta^k |A|$ \\
+        \grigio{\alert \textit{devono essere o tutte righe o tutte colonne}}
+    \end{itemize}
+
+    \begin{grigiopar}
+        \qquad $|A| = \quad
+        \begin{vmatrix}
+            2 & 4 & 4 \\
+            2 & 2 & 2 \\
+            4 & 0 & 2
+        \end{vmatrix}
+        \quad = \quad 2^3
+        \begin{vmatrix}
+            1 & 2 & 2 \\
+            1 & 1 & 1 \\
+            2 & 0 & 1
+        \end{vmatrix}
+        \quad = 8 \cdot (-1) = -8$
+    \end{grigiopar}
+
+    \medskip
+    \item \textbf{\textit{Semplifico numeri "scomodi"}} $\rightarrow$ ad una riga/colonna sommo un'altra riga/colonna parallela moltiplicata per uno scalare $\beta \in \mathbb{R}$ $\rightarrow$ il determinante non cambia \grigio{$\rightarrow$ $|A'| = |A|$}
+
+    \begin{grigiopar}
+        \fbox{
+            \parbox{0.9\textwidth}{
+
+                \smallskip
+                \centerline{\textbf{\textit{esempio unendo le proprietà 5 e 6}}}
+
+                \bigskip
+                $|A| = \quad
+                \begin{vmatrix}
+                    20 & 10 & 10 & 30 \\
+                    0 & 1 & -1 & 0 \\
+                    21 & 9 & 8 & 30 \\
+                    1 & 1 & 0 & 0
+                \end{vmatrix}
+                \quad = \quad
+                \begin{vmatrix}
+                    20 & 10 & 10 & 30 \\
+                    0 & 1 & -1 & 0 \\
+                    \tikzmarknode{v}{1} & -1 & -2 & \tikzmarknode{w}{0} \\
+                    1 & 1 & 0 & 0
+                \end{vmatrix}
+                \quad = \quad
+                10
+                \begin{vmatrix}
+                    \tikzmarknode{x}{2} & 1 & 1 & \tikzmarknode{y}{3} \\
+                    0 & 1 & -1 & 0 \\
+                    1 & -1 & -2 & 0 \\
+                    1 & 1 & 0 & 0
+                \end{vmatrix}
+                \quad =$ 
+                
+                \medskip
+                \hspace*{5.6cm} $R_3 + (-1)R_1$ \hspace{2.7cm} $10R_1$
+
+                \medskip
+                $\quad
+                10 \left[ -3
+                \begin{vmatrix}
+                    0 & 1 & -1 \\
+                    1 & -1 & -2 \\
+                    1 & 1 & 0
+                \end{vmatrix}
+                \right]
+                = (10)(-3)(-4) = 120$
+
+                \smallskip
+                \hspace*{0.6cm} \textit{Teorema di Laplace}
+
+            }
+        }
+    \end{grigiopar}
+    \begin{grigiopar}
+        
+    \end{grigiopar}
+
+    \medskip
+    \item \textbf{\textit{Teorema di Binet}} $\rightarrow$ $A$ e $B$ sono matrici quadrate dello stesso ordine $n$ $\rightarrow$ $|A \cdot B| = |A| \cdot |B|$
+
+    \newpage
+    \item \textbf{\textit{Matrici diagonali a blocchi}} $\rightarrow$ divisa in blocchi quadrati sulla diagonale principale (con $0$ altrove) $\rightarrow$ il determinante è il prodotto dei determinanti dei singoli blocchi
+
+    \medskip
+    \begin{grigiopar}
+        $|A| =
+        \begin{vmatrix}
+            \tikzmarknode{z}{1} & 2 & 0 & 0 \\
+            1 & \tikzmarknode{A}{1} & 0 & 0 \\
+            0 & 0 & \tikzmarknode{B}{1} & 1 \\
+            0 & 0 & 1 & \tikzmarknode{C}{-1}
+        \end{vmatrix}
+        \quad = \quad
+        \begin{vmatrix} 1 & 2 \\ 1 & 1 \end{vmatrix}
+        \cdot
+        \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix}
+        \quad = \quad (-1)(-2) = 2$
+        \begin{tikzpicture}[overlay, remember picture]
+            \cerchia{z}{A}
+            \cerchia{B}{C}
+        \end{tikzpicture}
+    \end{grigiopar}
+    
+\end{enumerate}

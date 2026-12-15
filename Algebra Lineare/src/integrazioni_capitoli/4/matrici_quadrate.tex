@@ -1,0 +1,65 @@
+Se $n = m$ la matrice si dice \textit{quadrata} (di ordine $n$) $\rightarrow$ $A \in \mathbb{K}^{n \times n}$
+
+\bigskip
+\noindent\textcolor{myyellow}{\textbf{\textit{Diagonali}}}
+
+\begin{itemize}[noitemsep]
+    \item \textbf{diagonale principale} $\rightarrow$ \quad elementi tali che $i = j$ \quad $\rightarrow$ \quad $a_{11}, a_{22}, \dots, a_{nn}$
+
+    \item \textbf{diagonale secondaria} $\rightarrow$ \quad elementi tali che $i + j = n + 1$ \quad $\rightarrow$ \quad $a_{1n}, a_{2\,n-1}, \dots, a_{n1}$
+\end{itemize}
+
+
+\bigskip
+\noindent\textcolor{myyellow}{\textbf{\textit{Matrici triangolari}}}
+
+\begin{itemize}
+    \item \textbf{triangolare inferiore} $\rightarrow$ \quad $a_{ij} = 0$ \quad se $i < j$ 
+    \quad
+    \textcolor{mylightgray}{$
+        A =
+        \begin{pmatrix}
+            2 & 0 & 0 \\
+            0 & -5 & 0 \\
+            7 & 3 & 1
+        \end{pmatrix}
+    $}
+
+    \item \textbf{triangolare superiore} $\rightarrow$ \quad $a_{ij} = 0$ \quad se $i > j$ 
+    \quad
+    \textcolor{mylightgray}{$
+        A =
+        \begin{pmatrix}
+            5 & 6 & 3 \\
+            0 & 4 & -2 \\
+            0 & 0 & -8
+        \end{pmatrix}
+    $}
+\end{itemize}
+
+\bigskip
+\noindent\textcolor{myyellow}{\textbf{\textit{Matrice diagonale}}} $\rightarrow$ \quad $a_{ij} = 0$ \quad per $i \neq j$ 
+\quad
+\textcolor{mylightgray}{$
+    A =
+    \begin{pmatrix}
+        2 & 0 & 0 \\
+        0 & 9 & 0 \\
+        0 & 0 & 4
+    \end{pmatrix}
+$}
+    
+\textcolor{mylightgray}{Gli eventuali elementi non nulli possono stare solo nella diagonale principale}
+
+\bigskip
+\noindent\textcolor{myyellow}{\textbf{\textit{Matrice identità}}} $\rightarrow$ \textit{matrice diagonale}, dove la diagonale principale è composta da soli 1
+    
+    \[
+    I_n =
+    \begin{pmatrix}
+    1 & 0 & \cdots & 0 \\
+    0 & 1 & \cdots & 0 \\
+    \vdots & \vdots & \ddots & \vdots \\
+    0 & 0 & \cdots & 1
+    \end{pmatrix}
+    \]

@@ -1,0 +1,114 @@
+\noindent Sia $V$ uno spazio vettoriale su un campo $\mathbb{K}$ e siano $v_1, v_2, \dots, v_n \in V$.
+
+\medskip
+\noindent I vettori $v_1, \dots, v_n$ si dicono \textit{linearmente indipendenti} (\textit{li}) se la combinazione lineare nulla \quad \\
+$a_1 v_1 + a_2 v_2 + \dots + a_n v_n = 0_V$
+\quad implica necessariamente \quad
+$a_1 = a_2 = \dots = a_n = 0$
+\quad \\ dove $0_V$ è il vettore nullo dello spazio $V$.
+
+\medskip
+\noindent \textcolor{mylightgray}{Se esistono coefficienti non tutti nulli tali che $a_1 v_1 + \dots + a_n v_n = 0_V$ allora i vettori non sono \textit{linearmente indipendenti} (sono \textit{linearmente dipendenti}).}
+
+\textcolor{mylightgray}{
+    \begin{itemize}
+        \item nessuno dei vettori è il vettore nullo
+        \item i vettori non devono essere fra loro proporzionali
+        \item nessun vettore può essere scritto come combinazione lineare di altri vettori
+    \end{itemize}
+}
+
+\bigskip
+\noindent \textcolor{mylightgray}{\textit{esempi:}}
+
+\bigskip
+\noindent \textcolor{mylightgray}{$v_1 = (1,2), \quad v_2 = (-1,1)$ \quad $\in \mathbb{R}^2$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$a_1(1,2) + a_2(-1,1) = (0,0)$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+\begin{cases}
+(a_1 \cdot 1) + (a_2 \cdot (-1)) = 0 \\
+(a_1 \cdot 2) + (a_2 \cdot 1) = 0
+\end{cases}
+$}
+\textcolor{mylightgray}{$
+\begin{cases}
+a_1 - a_2 = 0 \\
+2a_1 + a_2 = 0
+\end{cases}
+$}
+\textcolor{mylightgray}{$
+\begin{cases}
+3a_1 = 0 \\
+a_2 = 0
+\end{cases}
+$}
+\textcolor{mylightgray}{$
+\begin{cases}
+a_1 = 0 \\
+a_2 = 0
+\end{cases}
+$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{L'unica soluzione è $a_1 = a_2 = 0$ $\rightarrow$ i vettori sono linearmente indipendenti.}
+
+\medskip
+\bigskip
+\noindent \textcolor{mylightgray}{$v_1 = (1,0,0), \quad v_2 = (0,1,1), \quad v_3 = (1,1,1)$ \quad $\in \mathbb{R}^3$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$a_1(1,0,0) + a_2(0,1,1) + a_3(1,1,1) = (0,0,0)$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+    \begin{cases}
+        (a_1 \cdot 1) + (a_2 \cdot 0) + (a_3 \cdot 1) = 0 \\
+        (a_1 \cdot 0) + (a_2 \cdot 1) + (a_3 \cdot 1) = 0 \\
+        (a_1 \cdot 0) + (a_2 \cdot 1) + (a_3 \cdot 1) = 0
+    \end{cases}
+$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 + a_3 = 0 \\
+        a_2 + a_3 = 0 \\
+        \cancel{a_2 + a_3 = 0}
+    \end{cases}
+$}
+
+\smallskip
+\noindent \textcolor{mylightgray}{Le ultime due equazioni coincidono $\rightarrow$ sistema di 2 equazioni in 3 incognite.}
+
+\noindent \textcolor{mylightgray}{Scelgo $a_3$ come incognita libera.}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = -a_3 \\
+        a_2 = -a_3 \\
+        a_3 = a_3
+    \end{cases}
+$}
+\textcolor{mylightgray}{$\Rightarrow$} \quad
+\textcolor{mylightgray}{$a_3 = 0$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = 0 \\
+        a_2 = 0 \\
+        a_3 = 0
+    \end{cases}
+$}
+\textcolor{mylightgray}{$a_3 = 1$}
+\textcolor{mylightgray}{$
+    \begin{cases}
+        a_1 = -1 \\
+        a_2 = -1 \\
+        a_3 = 1
+    \end{cases}
+$}
+
+\smallskip
+\noindent\textcolor{mylightgray}{I vettori sono linearmente dipendenti (\textit{ld}).}

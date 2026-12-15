@@ -1,0 +1,249 @@
+\subsubsection{Somma (e sottrazione) tra matrici}
+
+    Considero 2 matrici $A$ e $B$, entrambe dello stesso ordine \textcolor{mylightgray}{$\rightarrow$ $n_A = n_B$ e $m_A = m_B$}
+    
+    \medskip
+    \noindent $a_{ij} + b_{ij}$ $\rightarrow$ sommo gli elementi nella stessa posizione \textcolor{mylightgray}{$\rightarrow$ $i_A = i_B$ e $j_A = j_B$}
+    
+\medskip
+\noindent \textcolor{mylightgray}{\textit{esempio:}}
+
+\smallskip
+\noindent \textcolor{mylightgray}{$
+    \begin{pmatrix}
+        2 & -1 & 3 \\
+        0 & 2 & -1 \\
+        5 & 1 & 4
+    \end{pmatrix}
+    +
+    \begin{pmatrix}
+        -2 & 1 & 1 \\
+        0 & 5 & -1 \\
+        2 & 1 & 3
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+        0 & 0 & 4 \\
+        0 & 7 & -2 \\
+        12 & 2 & 7
+    \end{pmatrix}
+$}
+
+
+
+\bigskip
+\subsubsection{Moltiplicazione $\rightarrow$ scalare per matrice}
+
+    $\lambda \in \mathbb{K}$ \quad $\lambda A$
+
+    \medskip
+    \noindent moltiplico ogni numero della matrice per lo scalare
+
+    \medskip
+    \noindent \textcolor{mylightgray}{\textit{esempio:}}
+
+    \smallskip
+    \noindent \textcolor{mylightgray}{$
+        2
+        \begin{pmatrix}
+            1 & -3 & 2 \\
+            0 & 5 & -1
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            2 & -6 & 4 \\
+            0 & 10 & -2
+        \end{pmatrix}
+    $}
+    
+
+
+\bigskip
+\subsubsection{Moltiplicazione $\rightarrow$ matrice per matrice}
+
+    Siano \quad $A \in \mathbb{K}^{n \times p}$ \quad e \quad $B \in \mathbb{K}^{p \times m}$
+
+    \medskip
+    \noindent \textcolor{mylightgray}{la motiplicazione $A \cdot B$ si può fare solo se il numero di colonne di $A$ è uguale al numero di righe di $B$ ($p$) $\rightarrow$ \textit{non commutativa}}
+    
+    \medskip
+    \noindent La matrice prodotto ha le righe di $A$ e le colonne di $B$ \quad $\rightarrow$ \quad $A B = C \in \mathbb{K}^{n \times m}$
+    
+    \medskip
+    \[
+        \begin{pmatrix}
+            \tikzmarknode{a11}{a_{11}} & a_{12} & \cdots & \tikzmarknode{a1p}{a_{1p}} \\
+            \tikzmarknode{a21}{a_{21}} & a_{22} & \cdots & \tikzmarknode{a2p}{a_{2p}} \\
+            \vdots & \vdots & \ddots & \vdots \\
+            \tikzmarknode{an1}{a_{n1}} & a_{n2} & \cdots & \tikzmarknode{anp}{a_{np}}
+        \end{pmatrix}
+        \quad \times \quad
+        \begin{pmatrix}
+            \tikzmarknode{b11}{b_{11}} & \tikzmarknode{b12}{b_{12}} & \cdots & \tikzmarknode{b1m}{b_{1m}} \\
+            b_{21} & b_{22} & \cdots & b_{2m} \\
+            \vdots & \vdots & \ddots & \vdots \\
+            \tikzmarknode{bp1}{b_{p1}} & \tikzmarknode{bp2}{b_{p2}} & \cdots & \tikzmarknode{bpm}{b_{pm}}
+        \end{pmatrix}
+        \quad = \quad
+        \begin{pmatrix}
+            c_{11} & c_{12} & \cdots & c_{1m} \\
+            c_{21} & c_{22} & \cdots & c_{2m} \\
+            \vdots & \vdots & \ddots & \vdots \\
+            c_{n1} & c_{n2} & \cdots & c_{nm}
+        \end{pmatrix}
+    \]
+    \begin{tikzpicture}[overlay, remember picture]
+        % righe di A
+        \cerchia{a11}{a1p}
+        \cerchia{a21}{a2p}
+        \cerchia{an1}{anp}
+        % colonne di B
+        \cerchia{b11}{bp1}
+        \cerchia{b12}{bp2}
+        \cerchia{b1m}{bpm}
+    \end{tikzpicture}
+
+    \centerline{$c_{ij} = a_{i1}b_{1j} + a_{i2}b_{2j} + \dots + a_{ip}b_{pj}$}
+    \centerline{\grigio{
+        \textit{esempio:} \quad
+        $c_{11} = a_{11}b_{11} + a_{12}b_{21} \quad
+        c_{12} = a_{11}b_{12} + a_{12}b_{22} \quad \dots$
+    }}
+
+    \bigskip
+    \begin{itemize}
+        \item $AB \neq BA$ $\rightarrow$ \textit{non commutativa \textcolor{mylightgray}{di default}}
+        \item $A \in \mathbb{K}^{n \times n}$ $\rightarrow$ $AI_n = I_nA$ $\rightarrow$ \textit{commutativa}
+        \item $A \in \mathbb{K}^{n \times n}$ invertibile $\rightarrow$ $AA^{-1} = A^{-1}A$ $\rightarrow$ \textit{commutativa}
+    \end{itemize}
+    
+    %--------------------------------------------------------------------------------------------------
+    
+    \bigskip
+    \noindent \textcolor{mylightgray}{\textit{esempi:}}
+    
+    \medskip
+    \noindent \textcolor{mylightgray}{$
+        A =
+        \begin{pmatrix}
+            \tikzmarknode{a11}{2} & 1 & \tikzmarknode{a13}{0} \\
+            -1 & 1 & 3
+        \end{pmatrix}
+        \qquad
+        B =
+        \begin{pmatrix}
+            \tikzmarknode{b11}{1} & \tikzmarknode{b12}{2} & \tikzmarknode{b13}{-1} \\
+            0 & -1 & 0 \\
+            \tikzmarknode{b31}{3} & \tikzmarknode{b32}{1} & \tikzmarknode{b33}{-5}
+        \end{pmatrix}
+        \qquad \qquad
+        A B =
+        \begin{pmatrix}
+            \tikzmarknode{ab11}{2} & 3 & \tikzmarknode{ab13}{-2} \\
+            8 & 0 & -14
+        \end{pmatrix}
+    $}
+    \begin{tikzpicture}[overlay, remember picture]
+        % prima riga di A evidenziata
+        \cerchia[myyellow!20]{a11}{a13}
+        % colonne di B
+        \cerchia[myyellow!20]{b11}{b31}
+        \cerchia{b12}{b32}
+        \cerchia{b13}{b33}
+        % prima riga di AB
+        \cerchia{ab11}{ab13}
+        \cerchia[myyellow!20]{ab11}{ab11}
+    \end{tikzpicture}
+    
+    \medskip
+    \noindent \textcolor{mylightgray}{$C_{11} = 2\cdot1 + 1\cdot0 + 0\cdot3 = 2$}
+    
+    \noindent \textcolor{mylightgray}{$C_{12} = 2\cdot2 + 1\cdot(-1) + 0\cdot1 = 3$}
+    
+    \noindent \textcolor{mylightgray}{$C_{13} = 2\cdot(-1) + 1\cdot0 + 0\cdot(-5) = -2$}
+    
+    \smallskip
+    \noindent \textcolor{mylightgray}{$C_{21} = (-1)\cdot1 + 1\cdot0 + 3\cdot3 = 8$}
+    
+    \noindent \textcolor{mylightgray}{$C_{22} = (-1)\cdot2 + 1\cdot(-1) + 3\cdot1 = 0$}
+    
+    \noindent \textcolor{mylightgray}{$C_{23} = (-1)\cdot(-1) + 1\cdot0 + 3\cdot(-5) = -14$}
+    
+    
+    
+    \bigskip
+    \noindent \textcolor{mylightgray}{$
+        A =
+        \begin{pmatrix}
+            1 & 2 & -3 \\
+            0 & 1 & -1
+        \end{pmatrix}
+        \qquad
+        B =
+        \begin{pmatrix}
+            1 & 0 \\
+            2 & 1 \\
+            0 & -1
+        \end{pmatrix}
+        \qquad \qquad
+        AB =
+        \begin{pmatrix}
+            5 & 5 \\
+            2 & 2
+        \end{pmatrix}
+    $}
+    
+    \medskip
+    \noindent \textcolor{mylightgray}{$C_{11} = (1\cdot1) + (2\cdot2) + ((-3)\cdot0) = 1 + 4 + 0 = 5$}
+    
+    \noindent \textcolor{mylightgray}{$C_{12} = (1\cdot0) + (2\cdot1) + ((-3)\cdot(-1)) = 0 + 2 + 3 = 5$}
+    
+    \smallskip
+    \noindent \textcolor{mylightgray}{$C_{21} = (0\cdot1) + (1\cdot2) + ((-1)\cdot0) = 0 + 2 + 0 = 2$}
+    
+    \noindent \textcolor{mylightgray}{$C_{22} = (0\cdot0) + (1\cdot1) + ((-1)\cdot(-1)) = 0 + 1 + 1 = 2$}
+    
+    
+    
+    \bigskip
+    \noindent \textcolor{mylightgray}{$
+        BA =
+        \begin{pmatrix}
+            1 & 0 \\
+            2 & 1 \\
+            0 & -1
+        \end{pmatrix}
+        \begin{pmatrix}
+            1 & 2 & -3 \\
+            0 & 1 & -1
+        \end{pmatrix}
+        =
+        \begin{pmatrix}
+            1 & 2 & -3 \\
+            2 & 5 & -7 \\
+            0 & -1 & 1
+        \end{pmatrix}
+    $}
+    
+    \medskip
+    \noindent \textcolor{mylightgray}{$C_{11} = (1\cdot1) + (0\cdot0) = 1 + 0 = 1$}
+    
+    \noindent \textcolor{mylightgray}{$C_{12} = (1\cdot2) + (0\cdot1) = 2 + 0 = 2$}
+    
+    \noindent \textcolor{mylightgray}{$C_{13} = (1\cdot(-3)) + (0\cdot(-1)) = -3 + 0 = -3$}
+    
+    \smallskip
+    \noindent \textcolor{mylightgray}{$C_{21} = (2\cdot1) + (1\cdot0) = 2 + 0 = 2$}
+    
+    \noindent \textcolor{mylightgray}{$C_{22} = (2\cdot2) + (1\cdot1) = 4 + 1 = 5$}
+    
+    \noindent \textcolor{mylightgray}{$C_{23} = (2\cdot(-3)) + (1\cdot(-1)) = -6 - 1 = -7$}
+    
+    \smallskip
+    \noindent \textcolor{mylightgray}{$C_{31} = (0\cdot1) + ((-1)\cdot0) = 0 + 0 = 0$}
+    
+    \noindent \textcolor{mylightgray}{$C_{32} = (0\cdot2) + ((-1)\cdot1) = 0 - 1 = -1$}
+    
+    \noindent \textcolor{mylightgray}{$C_{33} = (0\cdot(-3)) + ((-1)\cdot(-1)) = 0 + 1 = 1$}
+
+    
